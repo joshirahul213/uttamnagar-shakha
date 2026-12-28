@@ -51,7 +51,8 @@ main{position:relative}
 .nm{display:none;left:20px;bottom:calc(100% + 1px);width:74px;transform:translateX(-50%);font-size:12px;line-height:13px;text-shadow:0 0 2px var(--land),0 0 2px var(--land),0 0 3px var(--land),0 0 3px var(--land)}
 .nm.shared,.near .nm{display:block}.near .cap.above{bottom:calc(100% + 30px)}
 .tight .cap.over1{left:0;bottom:51px}.tight .cap.over2{left:0;bottom:97px}
-.far .cap,.tight .nm.shared{display:none}
+.tight .cap.bottom{left:52px}
+.far .cap,.tight .nm.shared,.tight .area{display:none}
 .flag{background:none;border:0}
 .flag svg{display:block;overflow:visible}
 .pole{stroke:#4a1a10}
@@ -112,6 +113,7 @@ dt{color:var(--soft);font-size:15px}dd{margin:0;font-weight:600;font-size:18px}
 @media(prefers-reduced-motion:reduce){.jai div{animation:none}}
 @media(min-width:761px){#groups{flex-wrap:wrap}}
 @media(max-width:760px){
+#near{right:auto;left:10px}#note{top:64px}
 header{display:grid;grid-template:auto 1fr/150px minmax(0,1fr);gap:4px 10px;padding:8px 14px 10px 12px}
 .sangh{grid-row:1/3;width:150px;height:90px;margin:0}
 header h1{grid-area:2/2;font-size:20px;line-height:1.1;text-align:right;align-self:center}
@@ -154,13 +156,11 @@ header h1{font-size:18px}:root[lang=en] header h1{font-size:16px}
 // "short" is the caption on the map; "side" is where it sits: top, bottom, left or right of the flag.
 // ok:true removes the "approximate" note for that place and adds a Google Maps directions link.
 const PLACES = {
-  A:{name:['प्रेस्टिज पब्लिक स्कूल','Prestige Public School'], short:['प्रेस्टिज स्कूल','Prestige School'], at:[18.46684,73.78001], ok:false, side:'top'},
-  B:{name:['दांगट मैदान (NDA मैदान)','Dangat Ground (NDA Ground)'], short:['दांगट मैदान','Dangat Ground'], at:[18.46520,73.77480], ok:false, side:'top'},
-  C:{name:['कोंढवेश्वर महादेव मंदिर','Kondhveshwar Mahadev Temple'], short:['कोंढवेश्वर मंदिर','Kondhveshwar Temple'], at:[18.45758,73.76925], ok:false, side:'top'},
-  D:{name:['उत्तमनगर जिल्हा परिषद शाळा','Uttamnagar Zilla Parishad School'], short:['जिल्हा परिषद शाळा','ZP School'], at:[18.46320,73.77250], ok:false, side:'left'},
-  E:{name:['लक्ष्मी विष्णुपुरम क्लब हाऊस','Laxmi Vishnupuram Club House'], short:['विष्णुपुरम क्लब हाऊस','Vishnupuram Club House'], at:[18.46480,73.77990], ok:false, side:'bottom'},
-  F:{name:['उत्तमनगर शाळा','Uttamnagar School'], short:['उत्तमनगर शाळा','Uttamnagar School'], at:[18.46070,73.77480], ok:false, side:'right'},
-  G:{name:['कोंढवेश्वर मैदान','Kondhveshwar Ground'], short:['कोंढवेश्वर मैदान','Kondhveshwar Ground'], at:[18.45600,73.77020], ok:false, side:'right'}
+  A:{name:['प्रेस्टिज पब्लिक स्कूल','Prestige Public School'], short:['प्रेस्टिज स्कूल','Prestige School'], at:[18.46522,73.78500], ok:true, side:'top'},
+  B:{name:['दांगट मैदान (NDA मैदान)','Dangat Ground (NDA Ground)'], short:['दांगट मैदान','Dangat Ground'], at:[18.47180,73.79245], ok:true, side:'top'},
+  C:{name:['कोंढवेश्वर महादेव मंदिर','Kondhveshwar Mahadev Temple'], short:['कोंढवेश्वर मंदिर','Kondhveshwar Temple'], at:[18.45756,73.76894], ok:true, side:'top'},
+  D:{name:['उत्तमनगर जिल्हा परिषद शाळा','Uttamnagar Zilla Parishad School'], short:['जिल्हा परिषद शाळा','ZP School'], at:[18.46204,73.77460], ok:true, side:'left'},
+  E:{name:['लक्ष्मी विष्णुपुरम क्लब हाऊस','Laxmi Vishnupuram Club House'], short:['विष्णुपुरम क्लब हाऊस','Vishnupuram Club House'], at:[18.46576,73.77956], ok:true, side:'bottom'}
 };
 // What the tick boxes under the title group by: 'place' or 'type'.
 const GROUP_BY = 'place';
@@ -185,9 +185,9 @@ const SHAKHAS = [
   {n:6,icon:'horse',name:['महाराणा प्रताप','Maharana Pratap'],type:'P',place:'E',time:SUN7,k:['संजय माहुर पवार','Sanjay Mahur Pawar','9096276013'],m:['विजय पाटील','Vijay Patil','9890680098'],palak:['सुबोध करकरे','Subodh Karkare']},
   {n:7,icon:'swords',name:['वीर कान्होजी जेधे','Veer Kanhoji Jedhe'],type:'S',place:'A',time:TUEWED,k:['ऋतवतल दिलीप नवले','Rutvatal Dilip Navale','9673031201'],m:['नितीन मांडकर','Nitin Mandkar','8208875511'],palak:['ऋषी मुळाळ','Rushi Mulal']},
   {n:8,icon:'shield',name:['हंबीरराव मोहिते','Hambirrao Mohite'],type:'B',place:'A',time:DAILY,k:['हर्षद गोरे','Harshad Gore','8999133988'],m:['गौरव पडघार','Gaurav Padghar','7840944554'],s:['ओम सोनवणे','Om Sonawane','8956550418'],palak:['श्रीकांत कुलकर्णी','Shrikant Kulkarni']},
-  {n:9,icon:'lamp',name:['संत रोहिदास','Sant Rohidas'],type:'B',place:'F',time:DAILY,k:['मोहविम पंढरीनाथ पाटील','Mohavim Pandharinath Patil','9322081987'],m:['ओजस पवन गुजर','Ojas Pawan Gujar','8767485702'],s:['वेदांत मोरे','Vedant More'],palak:['मोहतिश पाटील','Mohatish Patil']},
+  {n:9,icon:'lamp',name:['संत रोहिदास','Sant Rohidas'],type:'B',place:'D',time:DAILY,k:['मोहविम पंढरीनाथ पाटील','Mohavim Pandharinath Patil','9322081987'],m:['ओजस पवन गुजर','Ojas Pawan Gujar','8767485702'],s:['वेदांत मोरे','Vedant More'],palak:['मोहतिश पाटील','Mohatish Patil']},
   {n:10,icon:'sun',name:['मार्तंड','Martand'],type:'B',place:'B',time:DAILY,k:['आर्यन भोज','Aryan Bhoj','9067095116'],m:['ललित पाटील','Lalit Patil','7499308257'],s:['उदय सायंदे','Uday Sayande','9673319083'],check:true,palak:['महेश कुलकर्णी','Mahesh Kulkarni']},
-  {n:11,icon:'turban',name:['छत्रपती शिवाजी','Chhatrapati Shivaji'],type:'B',place:'G',time:DAILY,k:['रोहित दीपक परदेशी','Rohit Deepak Pardeshi','9923808092'],m:['पार्थ दामोदर कुलकर्णी','Parth Damodar Kulkarni','7499393534'],s:['कुणाल कुंभार','Kunal Kumbhar','8329718831','9272199732'],palak:['आशिष कुंभार','Ashish Kumbhar']}
+  {n:11,icon:'turban',name:['छत्रपती शिवाजी','Chhatrapati Shivaji'],type:'B',place:'C',time:DAILY,k:['रोहित दीपक परदेशी','Rohit Deepak Pardeshi','9923808092'],m:['पार्थ दामोदर कुलकर्णी','Parth Damodar Kulkarni','7499393534'],s:['कुणाल कुंभार','Kunal Kumbhar','8329718831','9272199732'],palak:['आशिष कुंभार','Ashish Kumbhar']}
 ];
 const T = {
   title:['उत्तमनगर नगर शाखा','Uttamnagar Nagar shakhas'], all:['सर्व ११ शाखा','All 11 shakhas'],
@@ -244,7 +244,7 @@ map.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.
 const zoom=L.control.zoom({position:'bottomright'}).addTo(map);
 const fit=()=>{
   const b=L.latLngBounds(shown().map(s=>PLACES[s.place].at)), low=wide.matches?48:84;
-  const pad=top=>({paddingTopLeft:[52,top],paddingBottomRight:[48,low],maxZoom:16,animate:false});
+  const pad=top=>({paddingTopLeft:[46,top],paddingBottomRight:[38,low],maxZoom:16,animate:false});
   map.fitBounds(b,pad(180));
   if(map.getZoom()<14.8) map.fitBounds(b,pad(124)); // small screens: flags stand closer together
 };
@@ -287,7 +287,7 @@ function captions(){
     el.setAttribute('aria-label',t(s.name)+', '+t(p.name));
   });
 }
-const names=()=>{const z=map.getZoom(),k=$('map').classList;k.toggle('far',z<14.25);k.toggle('tight',z<14.8);if(close!==z<14.8){plant();draw()}k.toggle('near',z>=16)};
+const names=()=>{const z=map.getZoom(),k=$('map').classList;k.toggle('far',z<13.7);k.toggle('tight',z<14.8);if(close!==z<14.8){plant();draw()}k.toggle('near',z>=16)};
 map.on('zoomend',()=>{widths();names()}); widths();
 
 // Panel
