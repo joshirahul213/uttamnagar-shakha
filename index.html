@@ -31,18 +31,26 @@ main{position:relative}
 .big,.mid,.small{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .big{stroke:var(--main)}.mid,.small{stroke:var(--road)}.case{stroke:var(--edge)}
 .water{fill:var(--water);fill-opacity:1;stroke:none}.stream{fill:none;stroke:var(--water)}
-.area,.flagname{background:none;border:0;box-shadow:none;padding:0;color:var(--soft);font:600 15px/1.2 Mukta,sans-serif}
-.area::before,.flagname::before{display:none}
+.area{background:none;border:0;box-shadow:none;padding:0;color:var(--soft);font:600 15px/1.2 Mukta,sans-serif}
+.area::before{display:none}
 .area{text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land)}
 .area.river{color:light-dark(#22647c,#8cc6da)}
-.flagname{color:var(--ink);background:var(--bg);padding:3px 8px;border-radius:6px;font-size:14px}
+.cap,.nm{position:absolute;text-align:center;font-weight:700;color:var(--ink)}
+.cap{white-space:nowrap;font-size:13px;line-height:18px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px;box-shadow:0 1px 3px #35100f40}
+.cap.above,.cap[class*=over]{left:20px;bottom:calc(100% + 3px);transform:translateX(-50%)}
+.cap.bottom{left:-28px;top:calc(100% + 3px);transform:translateX(-50%)}
+.cap.left{right:calc(100% + 1px);top:14px}.cap.right{left:calc(100% + 1px);top:14px}
+.cap.over1{left:-44px;bottom:78px}.cap.over2{left:-14px;bottom:154px}
+.nm{display:none;left:20px;bottom:calc(100% + 1px);width:74px;transform:translateX(-50%);font-size:12px;line-height:13px;text-shadow:0 0 2px var(--land),0 0 2px var(--land),0 0 3px var(--land),0 0 3px var(--land)}
+.nm.shared,.near .nm{display:block}.near .cap.above{bottom:calc(100% + 30px)}
+.far .cap,.far .nm.shared{display:none}
 .flag{background:none;border:0}
 .flag svg{display:block;overflow:visible}
 .pole{stroke:light-dark(#4a1a10,#f0c79a)}
 .flag.on svg{transform:scale(1.25);transform-origin:9px 44px}
-#note{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 76px);margin:0;background:var(--bg);padding:6px 12px;border-radius:8px;font-size:14px;line-height:1.35;border:1px solid var(--line)}
+#note{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 24px);margin:0;background:var(--bg);padding:6px 12px;border-radius:8px;font-size:14px;line-height:1.35;border:1px solid var(--line)}
 #all{display:none}
-.leaflet-top{z-index:500}
+.leaflet-bottom{z-index:500}
 .leaflet-control-zoom a,.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px;background:var(--bg);color:var(--ink);border-color:var(--line)}
 .leaflet-container .leaflet-control-attribution{background:var(--bg);color:var(--soft);font-size:11px}
 .leaflet-container .leaflet-control-attribution a{color:var(--link)}
@@ -87,15 +95,16 @@ aside[hidden]{display:none}
 // ===== DATA: edit here =====
 // Every text is [Marathi, English].
 // To fix a flag: put the real latitude and longitude in "at" and change ok to true.
+// "short" is the caption on the map; "side" is where it sits: top, bottom, left or right of the flag.
 // ok:true removes the "approximate" note for that place and adds a Google Maps directions link.
 const PLACES = {
-  A:{name:['प्रेस्टिज पब्लिक स्कूल','Prestige Public School'], at:[18.46684,73.78001], ok:false, side:'top'},
-  B:{name:['दांगट मैदान (NDA मैदान)','Dangat Ground (NDA Ground)'], at:[18.46560,73.77650], ok:false, side:'left'},
-  C:{name:['कोंढवेश्वर महादेव मंदिर','Kondhveshwar Mahadev Temple'], at:[18.45758,73.76925], ok:false, side:'top'},
-  D:{name:['उत्तमनगर जिल्हा परिषद शाळा','Uttamnagar Zilla Parishad School'], at:[18.46320,73.77250], ok:false, side:'left'},
-  E:{name:['लक्ष्मी विष्णुपुरम क्लब हाऊस','Laxmi Vishnupuram Club House'], at:[18.46480,73.77990], ok:false, side:'right'},
-  F:{name:['उत्तमनगर शाळा','Uttamnagar School'], at:[18.46070,73.77480], ok:false, side:'right'},
-  G:{name:['कोंढवेश्वर मैदान','Kondhveshwar Ground'], at:[18.45600,73.77020], ok:false, side:'right'}
+  A:{name:['प्रेस्टिज पब्लिक स्कूल','Prestige Public School'], short:['प्रेस्टिज स्कूल','Prestige School'], at:[18.46684,73.78001], ok:false, side:'top'},
+  B:{name:['दांगट मैदान (NDA मैदान)','Dangat Ground (NDA Ground)'], short:['दांगट मैदान','Dangat Ground'], at:[18.46520,73.77480], ok:false, side:'top'},
+  C:{name:['कोंढवेश्वर महादेव मंदिर','Kondhveshwar Mahadev Temple'], short:['कोंढवेश्वर मंदिर','Kondhveshwar Temple'], at:[18.45758,73.76925], ok:false, side:'top'},
+  D:{name:['उत्तमनगर जिल्हा परिषद शाळा','Uttamnagar Zilla Parishad School'], short:['जिल्हा परिषद शाळा','ZP School'], at:[18.46320,73.77250], ok:false, side:'left'},
+  E:{name:['लक्ष्मी विष्णुपुरम क्लब हाऊस','Laxmi Vishnupuram Club House'], short:['विष्णुपुरम क्लब हाऊस','Vishnupuram Club House'], at:[18.46480,73.77990], ok:false, side:'bottom'},
+  F:{name:['उत्तमनगर शाळा','Uttamnagar School'], short:['उत्तमनगर शाळा','Uttamnagar School'], at:[18.46070,73.77480], ok:false, side:'right'},
+  G:{name:['कोंढवेश्वर मैदान','Kondhveshwar Ground'], short:['कोंढवेश्वर मैदान','Kondhveshwar Ground'], at:[18.45600,73.77020], ok:false, side:'right'}
 };
 const TYPES = {
   W:['व्यावसायिक साप्ताहिक मिलन शाखा','Professionals’ weekly milan shakha'],
@@ -131,7 +140,7 @@ const T = {
   close:['बंद करा','Close'], back:['मागे','Back'], other:['Switch to English','मराठीत पहा'], zin:['मोठे करा','Zoom in'], zout:['लहान करा','Zoom out']
 };
 const AREAS = [
-  [[18.4604,73.7722],['उत्तमनगर','Uttamnagar']], [[18.4682,73.7850],['शिवणे','Shivane']],
+  [[18.4618,73.7703],['उत्तमनगर','Uttamnagar']], [[18.4682,73.7850],['शिवणे','Shivane']],
   [[18.4519,73.7668],['कोंढवे धावडे','Kondhwe Dhawade']]
 ];
 // ===== END OF DATA =====
@@ -148,10 +157,10 @@ const at=id=>SHAKHAS.filter(s=>s.place===id);
 
 // Map
 const pts=a=>a.map(f=>{const o=[];for(let i=0;i<f.length;i+=2)o.push([f[i],f[i+1]]);return o});
-const map=L.map('map',{zoomControl:false,minZoom:13,maxZoom:18,maxBounds:[[18.446,73.756],[18.478,73.799]],maxBoundsViscosity:.8,zoomAnimation:!calm,fadeAnimation:!calm});
+const map=L.map('map',{zoomControl:false,zoomSnap:.25,minZoom:13,maxZoom:18,maxBounds:[[18.446,73.756],[18.478,73.799]],maxBoundsViscosity:.8,zoomAnimation:!calm,fadeAnimation:!calm});
 map.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps</a>');
-const zoom=L.control.zoom({position:'topright'}).addTo(map);
-const fit=()=>map.fitBounds(Object.values(PLACES).map(p=>p.at),{paddingTopLeft:[36,130],paddingBottomRight:[48,wide.matches?48:96],animate:false});
+const zoom=L.control.zoom({position:'bottomright'}).addTo(map);
+const fit=()=>map.fitBounds(Object.values(PLACES).map(p=>p.at),{paddingTopLeft:[52,180],paddingBottomRight:[48,wide.matches?48:84],animate:false});
 fit();
 const base={interactive:false,smoothFactor:1};
 L.polygon(pts(BASE.water).map(r=>[r]),{...base,className:'water'}).addTo(map);
@@ -160,7 +169,7 @@ const lines=[['stream','stream',.35],['small','small case',.75],['mid','mid case
 const widths=()=>{const z=2**((map.getZoom()-14)*.75)*2;lines.forEach(({w,l})=>l.setStyle({weight:Math.max(.6,w*z)}))};
 const areas=AREAS.map(([p,n])=>({n,m:L.tooltip({permanent:true,direction:'center',className:'area',interactive:false}).setLatLng(p).addTo(map)}));
 // One flag per shakha. Shakhas that share a place stand side by side: SPOTS is the shift in pixels for the 1st, 2nd, 3rd, 4th.
-const SPOTS=[[0,0],[-40,0],[0,-46],[-40,-46]], FRAMES=12;
+const SPOTS=[[0,0],[-72,0],[0,-76],[-72,-76]], FRAMES=12;
 const cloth=f=>{ // the flag's outline at one moment of the wave: still at the pole, moving most at the free end
   const y=x=>3.6*(x/30)**.7*Math.sin(x/30*6-f/FRAMES*2*Math.PI), a=[], b=[];
   for(let x=0;x<=30;x+=3){a.push([10+x,4+y(x)]);b.unshift([10+x,23+y(x)])}
@@ -168,21 +177,17 @@ const cloth=f=>{ // the flag's outline at one moment of the wave: still at the p
 };
 const wave=Array.from({length:FRAMES+1},(_,f)=>cloth(f));
 const flags=SHAKHAS.map(s=>{
-  const p=PLACES[s.place], i=at(s.place).indexOf(s), [dx,dy]=SPOTS[i%4];
+  const p=PLACES[s.place], c=at(s.place).length, shared=c>1, i=at(s.place).indexOf(s), [dx,dy]=SPOTS[i%4];
   const blow=calm?'':`<animate attributeName="d" dur="1.8s" begin="-${(s.n*.37%1.8).toFixed(2)}s" repeatCount="indefinite" values="${wave.join(';')}"/>`;
   const m=L.marker(p.at,{keyboard:true,riseOnHover:true,icon:L.divIcon({className:'flag',iconSize:[42,48],iconAnchor:[9-dx,46-dy],html:
-    `<svg width="42" height="48" viewBox="0 0 42 48" aria-hidden="true"><ellipse cx="10" cy="46" rx="7" ry="2.5" fill="#0004"/><path d="M9 2v44" class="pole" stroke-width="3.5" stroke-linecap="round"/><path d="${wave[0]}" fill="#dd1717" stroke="#fff" stroke-width="1.5" stroke-linejoin="round">${blow}</path></svg>`})}).addTo(map);
-  if(i===0){ // the place name goes on the first flag of each place
-    const c=at(s.place).length, S={left:['left',[c>1?-52:-12,-20]],right:['right',[36,-16]],top:['top',[c>1?-10:8,c>2?-98:-52]]}[p.side];
-    m.bindTooltip('',{permanent:true,direction:S[0],offset:S[1],className:'flagname'});
-  }
+    `<svg width="42" height="48" viewBox="0 0 42 48" aria-hidden="true"><ellipse cx="10" cy="46" rx="7" ry="2.5" fill="#0004"/><path d="M9 2v44" class="pole" stroke-width="3.5" stroke-linecap="round"/><path d="${wave[0]}" fill="#dd1717" stroke="#fff" stroke-width="1.5" stroke-linejoin="round">${blow}</path></svg><span class="nm${shared?' shared':''}"></span>${i?'':`<span class="cap ${c>1?'over'+(c>2?2:1):p.side==='top'?'above':p.side}"></span>`}`})}).addTo(map);
   const open=()=>show({v:'one',n:s.n});
   m.on('click',open);
   m.getElement().addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();open()}});
   return {s,p,m};
 });
-const names=()=>flags.forEach(({m})=>{const l=m.getTooltip();if(l)l.getElement().style.visibility=map.getZoom()>=16?'':'hidden'});
-map.on('zoomend',()=>{widths();names()}); widths();
+const names=()=>{const z=map.getZoom(),k=$('map').classList;k.toggle('far',z<14.5);k.toggle('near',z>=16)};
+map.on('zoomend',()=>{widths();names()});names(); widths();
 
 // Panel
 const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -212,7 +217,7 @@ function show(v){
   panel.querySelector('h2').focus({preventScroll:true});
   const id=v.v==='one'?SHAKHAS.find(s=>s.n===v.n).place:null;
   if(id){ // keep the flag clear of the sheet
-    const h=map.getSize(), q=map.latLngToContainerPoint(PLACES[id].at), y=wide.matches?h.y/2:Math.max(110,(h.y-panel.offsetHeight)/2+30);
+    const h=map.getSize(), q=map.latLngToContainerPoint(PLACES[id].at), y=wide.matches?h.y/2:Math.max(at(id).length>1?200:110,(h.y-panel.offsetHeight)/2+30);
     map.panBy([q.x-h.x/2,q.y-y],{animate:!calm});
   }
 }
@@ -233,8 +238,9 @@ function words(){
   $('lang').setAttribute('aria-label',t(T.other));
   areas.forEach(a=>a.m.setContent(t(a.n)));
   flags.forEach(({s,p,m})=>{
-    if(m.getTooltip()) m.setTooltipContent(t(p.name));
-    m.getElement().setAttribute('aria-label',t(s.name)+', '+t(p.name));
+    const el=m.getElement(), cap=el.querySelector('.cap');
+    el.querySelector('.nm').textContent=t(s.name); if(cap) cap.textContent=t(p.short);
+    el.setAttribute('aria-label',t(s.name)+', '+t(p.name));
   });
   [['_zoomInButton',T.zin],['_zoomOutButton',T.zout]].forEach(([k,x])=>{zoom[k].title=t(x);zoom[k].setAttribute('aria-label',t(x))});
   names(); draw();
