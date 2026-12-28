@@ -4,28 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Uttamnagar Nagar shakhas</title>
-<meta name="claude:search" content="A map of the 11 shakhas in Uttamnagar Nagar, with a waving red flag for each one. Tap a flag to see that shakha's place, timings, office bearers and phone numbers. Saffron, maroon and cream, in Marathi and English with a language button. Also called a shakha directory, shakha locator or shakha finder.">
+<meta name="claude:search" content="A map of the 11 shakhas in Uttamnagar Nagar, with a waving red flag for each one. Tap a flag to see that shakha's place, timings, office bearers and phone numbers. Bright orange and red with a moving Jai Shriram line at the bottom, in Marathi and English with a language button. Also called a shakha directory, shakha locator or shakha finder.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff8ea,#241210);--ink:light-dark(#35100f,#fdebd3);--soft:light-dark(#74443a,#dcb49a);
---line:light-dark(#f0d9b5,#4d2b24);--row:light-dark(#ffedcc,#371d18);--maroon:light-dark(#6d1119,#4d0b12);
---link:light-dark(#a33a00,#ffb066);--saffron:#f47b20;
---land:light-dark(#f7ecd6,#2b1a16);--road:light-dark(#fff,#4b322b);--main:light-dark(#fbc27a,#8d5527);--edge:light-dark(#e3cfa9,#3a2520);
---water:light-dark(#a9d3e2,#1f4757)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;
+--bg:#fffaf2;--ink:#4a1508;--soft:#8a4526;
+--line:#ffd9b0;--row:#ffeed9;--red:#d01818;--fire:linear-gradient(90deg,#e65100,#d01818);
+--link:#c4320a;--saffron:#ff8a1f;
+--land:#fff1dc;--road:#fff;--main:#ffb45e;--edge:#f0d3a8;
+--water:#a9d3e2}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",sans-serif;display:grid;grid-template:auto minmax(0,1fr) 42px/minmax(0,1fr) 400px;overflow:hidden}
 h1,h2,h3{font-family:"Baloo 2","Noto Sans Devanagari",sans-serif;line-height:1.2;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
-header{grid-column:1/-1;background:var(--maroon);color:#fff3dc;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:4px solid var(--saffron)}
+header{grid-column:1/-1;background:var(--fire);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:4px solid var(--saffron)}
 header h1{font-size:clamp(21px,5.4vw,32px)}
-#lang{display:flex;flex:none;background:none;border:2px solid #fff3dc;border-radius:24px;padding:0;overflow:hidden;min-height:44px;color:#fff3dc}
+#lang{display:flex;flex:none;background:none;border:2px solid #fff;border-radius:24px;padding:0;overflow:hidden;min-height:44px;color:#fff}
 #lang span{padding:8px 12px;font-weight:600;font-size:15px;display:flex;align-items:center}
-:root[lang=mr] #lang [lang=mr],:root[lang=en] #lang [lang=en]{background:#fff3dc;color:#6d1119}
+:root[lang=mr] #lang [lang=mr],:root[lang=en] #lang [lang=en]{background:#fff;color:var(--red)}
 main{position:relative}
 #map{position:absolute;inset:0;background:var(--land);font:inherit;z-index:0}
 .big,.mid,.small{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -34,7 +33,7 @@ main{position:relative}
 .area{background:none;border:0;box-shadow:none;padding:0;color:var(--soft);font:600 15px/1.2 Mukta,sans-serif}
 .area::before{display:none}
 .area{text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land)}
-.area.river{color:light-dark(#22647c,#8cc6da)}
+.area.river{color:#22647c}
 .cap,.nm{position:absolute;text-align:center;font-weight:700;color:var(--ink)}
 .cap{white-space:nowrap;font-size:13px;line-height:18px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px;box-shadow:0 1px 3px #35100f40}
 .cap.above,.cap[class*=over]{left:20px;bottom:calc(100% + 3px);transform:translateX(-50%)}
@@ -46,7 +45,7 @@ main{position:relative}
 .far .cap,.far .nm.shared{display:none}
 .flag{background:none;border:0}
 .flag svg{display:block;overflow:visible}
-.pole{stroke:light-dark(#4a1a10,#f0c79a)}
+.pole{stroke:#4a1a10}
 .flag.on svg{transform:scale(1.25);transform-origin:9px 44px}
 #note{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 24px);margin:0;background:var(--bg);padding:6px 12px;border-radius:8px;font-size:14px;line-height:1.35;border:1px solid var(--line)}
 #all{display:none}
@@ -76,11 +75,17 @@ dt{color:var(--soft);font-size:15px}dd{margin:0;font-weight:600;font-size:18px}
 .tel svg{width:18px;height:18px;fill:currentColor;flex:none}
 .also{padding:4px 16px 10px;font-size:19px;border-bottom:1px solid var(--line)}
 .go{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700}
+.jai{grid-column:1/-1;background:var(--fire);color:#fff;overflow:hidden;white-space:nowrap;display:flex;align-items:center;z-index:11}
+.jai div{display:flex;flex:none;animation:jai 90s linear infinite}
+.jai:hover div{animation-play-state:paused}
+.jai span{flex:none;padding:0 26px;font:700 21px/42px "Baloo 2","Noto Sans Devanagari",sans-serif}
+@keyframes jai{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.jai div{animation:none}}
 @media(max-width:760px){
 body{grid-template-columns:minmax(0,1fr)}
-aside{position:fixed;z-index:10;inset:auto 0 0;max-height:62%;border:0;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #35100f55}
+aside{position:fixed;z-index:10;inset:auto 0 42px;max-height:62%;border:0;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #35100f55}
 aside[hidden]{display:none}
-#all{display:block;position:absolute;z-index:2;left:50%;bottom:30px;transform:translateX(-50%);min-height:48px;padding:8px 22px;border:0;border-radius:26px;background:#6d1119;color:#fff3dc;font-weight:700;white-space:nowrap}
+#all{display:block;position:absolute;z-index:2;left:50%;bottom:30px;transform:translateX(-50%);min-height:48px;padding:8px 22px;border:0;border-radius:26px;background:var(--red);color:#fff;font-weight:700;white-space:nowrap}
 }
 </style>
 </head>
@@ -89,6 +94,7 @@ aside[hidden]{display:none}
 <button id="lang" type="button" aria-label="Switch to English"><span lang="mr">मराठी</span><span lang="en">English</span></button></header>
 <main><div id="map"></div><p id="note"></p><button id="all" type="button"></button></main>
 <aside id="panel" hidden></aside>
+<footer class="jai" lang="mr" role="img" aria-label="॥ जय श्रीराम ॥"><div id="jai"><span aria-hidden="true">॥ जय श्रीराम ॥</span></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
@@ -248,6 +254,9 @@ function words(){
 $('lang').onclick=()=>{L10=1-L10;try{localStorage.setItem('shakha-lang',L10?'en':'mr')}catch(e){} words()};
 wide.addEventListener('change',()=>{map.invalidateSize();if(!view)fit();draw()});
 words();
+
+// Jai Shriram line: repeat the text enough to fill a wide screen twice, so the loop has no gap
+$('jai').innerHTML=$('jai').innerHTML.repeat(40);
 }
 </script>
 </body>
