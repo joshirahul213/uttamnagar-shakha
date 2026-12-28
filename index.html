@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Uttamnagar Nagar shakhas</title>
-<meta name="claude:search" content="A map of the 11 shakhas in Uttamnagar Nagar, with a waving red flag for each one. Tick a place to see only its flags. Tap a flag to see that shakha's place, timings, office bearers, phone numbers and WhatsApp buttons. Bright orange and red with a sunrise header and a moving Jai Shriram line at the bottom, in Marathi and English with a language button. Also called a shakha directory, shakha locator or shakha finder.">
+<meta name="claude:search" content="A map of the 11 shakhas in Uttamnagar Nagar, with a waving orange flag for each one. Tick a place to see only its flags. Tap a flag to see that shakha's place, timings, office bearers, phone numbers and WhatsApp buttons. Bright orange and red with a sunrise header and a moving Jai Shriram line at the bottom, in Marathi and English with a language button. Also called a shakha directory, shakha locator or shakha finder.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -251,7 +251,7 @@ flags=list.map(s=>{
   const p=PLACES[s.place], here=list.filter(o=>o.place===s.place), c=here.length, shared=c>1, i=here.indexOf(s), [dx,dy]=(close?CLOSE:SPOTS)[i%4];
   const blow=calm?'':`<animate attributeName="d" dur="1.8s" begin="-${(s.n*.37%1.8).toFixed(2)}s" repeatCount="indefinite" values="${wave.join(';')}"/>`;
   const m=L.marker(p.at,{keyboard:true,riseOnHover:true,icon:L.divIcon({className:'flag',iconSize:[42,48],iconAnchor:[9-dx,46-dy],html:
-    `<svg width="42" height="48" viewBox="0 0 42 48" aria-hidden="true"><ellipse cx="10" cy="46" rx="7" ry="2.5" fill="#0004"/><path d="M9 2v44" class="pole" stroke-width="3.5" stroke-linecap="round"/><path d="${wave[0]}" fill="#dd1717" stroke="#fff" stroke-width="1.5" stroke-linejoin="round">${blow}</path></svg><span class="nm${shared?' shared':''}"></span>${i?'':`<span class="cap ${c>1?'over'+(c>2?2:1):p.side==='top'?'above':p.side}"></span>`}`})}).addTo(map);
+    `<svg width="42" height="48" viewBox="0 0 42 48" aria-hidden="true"><ellipse cx="10" cy="46" rx="7" ry="2.5" fill="#0004"/><path d="M9 2v44" class="pole" stroke-width="3.5" stroke-linecap="round"/><path d="${wave[0]}" fill="#ff6a00" stroke="#b84300" stroke-width="1.2" stroke-linejoin="round">${blow}</path></svg><span class="nm${shared?' shared':''}"></span>${i?'':`<span class="cap ${c>1?'over'+(c>2?2:1):p.side==='top'?'above':p.side}"></span>`}`})}).addTo(map);
   const open=()=>show({v:'one',n:s.n});
   m.on('click',open);
   m.getElement().addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();open()}});
